@@ -12,13 +12,14 @@ PRODUCTS = \
     sersic \
     imganalysis \
     ppanalysis \
+    reuleaux \
 
 default: imganalysis ppanalysis
 
 include ../config/shared.mk
 include ../config/detect-cgal.mk
 
-all: default banana sersic
+all: default banana sersic reuleaux
 
 imganalysis: imganalysis.o
 	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
@@ -31,4 +32,7 @@ ppanalysis: ppanalysis.o
 	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS) $(CGAL_LDFLAGS)
 
 sersic: sersic.o
+	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
+
+reuleaux: reuleaux.o
 	$(CXX) $(CXXFLAGS) -o $@ $< $(LDFLAGS)
